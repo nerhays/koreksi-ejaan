@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Spell Checker Indonesia</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin-top: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid #ccc;
+      }
+
+      th,
+      td {
+        padding: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Koreksi Ejaan Bahasa Indonesia</h1>
+
+    <form method="POST">
+      <textarea name="teks" rows="5" placeholder="Masukkan kalimat..."></textarea>
+
+      <br />
+
+      <button type="submit">Koreksi</button>
+    </form>
+
+    {% if hasil %}
+
+    <hr />
+
+    <h2>Hasil Koreksi</h2>
+
+    <p>{{ hasil }}</p>
+
+    <h2>Detail Perubahan</h2>
+
+    <table>
+      <tr>
+        <th>Kata Salah</th>
+        <th>Kata Benar</th>
+      </tr>
+
+      {% for item in detail %}
+      <tr>
+        <td>{{ item.salah }}</td>
+        <td>{{ item.benar }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    {% endif %}
+  </body>
+</html>
